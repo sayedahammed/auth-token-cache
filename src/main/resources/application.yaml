@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: mife-token
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: secure_redis_password
+      timeout: 1000ms
+      connect-timeout: 1000ms
+      lettuce:
+        pool:
+          max-wait: 1000ms
+          max-active: 20
+          max-idle: 10
+  datasource:
+    url: jdbc:mysql://localhost:3306/test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: app_user
+    password: secure_root_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
